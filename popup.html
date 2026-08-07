@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RM Autofill</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="title-box">
+          <h1>RM</h1>
+          <span class="subtitle">AUTOFILL TOOL</span>
+          <p style="font-size:9px;color:#888;margin-bottom:5px;text-align:center;">
+            TRAIN ONCE • FILL INSTANTLY • AI POWERED
+          </p>
+        </div>
+      </header>
+
+      <!-- AUTH SECTION -->
+      <div id="auth-section" class="auth-container">
+        <div class="lock-icon">🔒</div>
+        <p id="authTitle" class="auth-msg">LICENSE REQUIRED</p>
+        <button id="btnLogin" class="btn-retro btn-primary btn-full">LOG IN / BUY</button>
+        <button id="btnVerify" class="btn-retro btn-secondary btn-full">VERIFY LICENSE</button>
+        <p class="auth-sub" style="font-size:10px;margin-top:10px;color:#666">Login to use the tool</p>
+      </div>
+
+      <!-- MAIN APP SECTION -->
+      <div id="app-section" style="display:none">
+
+        <!-- TABS -->
+        <div class="tabs">
+          <button class="tab-btn tab-active" data-tab="autofill-panel">⚡ FILL</button>
+          <button class="tab-btn" data-tab="ai-panel">🤖 AI GEN</button>
+          <button class="tab-btn" data-tab="settings-panel">⚙ KEY</button>
+        </div>
+
+        <!-- ── AUTOFILL PANEL ── -->
+        <div id="autofill-panel" class="tab-panel panel-active">
+          <section class="profile-section">
+            <label for="profileSelect">[ SELECT PROFILE ]</label>
+            <select id="profileSelect">
+              <option value="" disabled selected>-- Choose --</option>
+            </select>
+            <div class="profile-actions">
+              <button id="btnNewProfile" class="btn-retro">+ NEW</button>
+              <button id="btnEditProfile" class="btn-retro">EDIT</button>
+              <button id="btnDeleteProfile" class="btn-retro btn-danger">DEL</button>
+            </div>
+          </section>
+          <div class="divider"></div>
+          <section class="action-section">
+            <button id="btnCapture" class="btn-retro btn-primary btn-large">► CAPTURE</button>
+            <button id="btnAutofill" class="btn-retro btn-success btn-large">▶▶ AUTOFILL</button>
+          </section>
+          <div class="divider"></div>
+          <section class="io-section">
+            <label>[ PROFILE BACKUP ]</label>
+            <div class="io-actions">
+              <button id="btnExport" class="btn-retro btn-small">↓ EXPORT</button>
+              <button id="btnImport" class="btn-retro btn-small">↑ IMPORT</button>
+            </div>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+          </section>
+        </div>
+
+        <!-- ── AI GENERATOR PANEL ── -->
+        <div id="ai-panel" class="tab-panel" style="display:none">
+          <section class="ai-section">
+            <label>[ AI PRODUCT CONTENT GENERATOR ]</label>
+
+            <!-- Provider badge (read-only, set in KEY tab) -->
+            <div class="ai-provider-badge" id="aiProviderBadge">
+              <span id="aiProviderIcon">🤖</span>
+              <span id="aiProviderName">No provider set — go to ⚙ KEY</span>
+              <span class="ai-change-link" id="aiGoToKey">Change</span>
+            </div>
+
+            <p class="ai-hint" style="margin-top:6px">Upload image OR type description → AI generates Meesho title &amp; description</p>
+
+            <!-- Image Upload -->
+            <div class="ai-upload-area" id="aiUploadArea">
+              <input type="file" id="aiImageInput" accept="image/*" style="display:none" />
+              <div id="aiImagePreview" class="ai-image-preview" style="display:none">
+                <img id="aiPreviewImg" src="" alt="preview" />
+                <button id="aiRemoveImage" class="ai-remove-btn" type="button">✕</button>
+              </div>
+              <div id="aiUploadPlaceholder" class="ai-upload-placeholder">
+                <span class="ai-upload-icon">📷</span>
+                <span>Click to upload product image</span>
+              </div>
+            </div>
+
+            <div class="ai-or-divider"><span>OR</span></div>
+
+            <textarea id="aiTextInput" class="ai-textarea"
+              placeholder="e.g. Red cotton kurti with embroidery, sizes S-XL, for women..." rows="3"></textarea>
+
+            <label style="margin-top:8px">[ OUTPUT LANGUAGE ]</label>
+            <select id="aiLanguage" class="ai-select">
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+            </select>
+
+            <button id="btnGenerateAI" class="btn-retro btn-primary btn-large" style="margin-top:10px">
+              ✨ GENERATE WITH AI
+            </button>
+
+            <div id="aiOutput" class="ai-output" style="display:none">
+              <div class="ai-output-block">
+                <label>[ PRODUCT TITLES — Pick One ]</label>
+                <div id="aiTitlesContainer">
+                  <div class="ai-title-option" id="aiTitleOption1">
+                    <span class="ai-title-num">①</span>
+                    <div class="ai-result-box ai-title-box" id="aiTitleBox1"></div>
+                    <div class="ai-title-actions">
+                      <button class="btn-retro btn-small ai-copy-title-btn" data-idx="1">⎘ COPY</button>
+                      <button class="btn-retro btn-small ai-use-title-btn" data-idx="1">✔ USE</button>
+                    </div>
+                  </div>
+                  <div class="ai-title-option" id="aiTitleOption2">
+                    <span class="ai-title-num">②</span>
+                    <div class="ai-result-box ai-title-box" id="aiTitleBox2"></div>
+                    <div class="ai-title-actions">
+                      <button class="btn-retro btn-small ai-copy-title-btn" data-idx="2">⎘ COPY</button>
+                      <button class="btn-retro btn-small ai-use-title-btn" data-idx="2">✔ USE</button>
+                    </div>
+                  </div>
+                  <div class="ai-title-option" id="aiTitleOption3">
+                    <span class="ai-title-num">③</span>
+                    <div class="ai-result-box ai-title-box" id="aiTitleBox3"></div>
+                    <div class="ai-title-actions">
+                      <button class="btn-retro btn-small ai-copy-title-btn" data-idx="3">⎘ COPY</button>
+                      <button class="btn-retro btn-small ai-use-title-btn" data-idx="3">✔ USE</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ai-output-block" style="margin-top:8px">
+                <label>[ PRODUCT DESCRIPTION ]</label>
+                <div class="ai-result-box" id="aiDescBox"></div>
+                <button class="btn-retro btn-small ai-copy-btn" data-target="aiDescBox">⎘ COPY</button>
+              </div>
+            </div>
+
+            <div id="aiStatus" class="status-message"></div>
+          </section>
+        </div>
+
+        <!-- ── API KEY SETTINGS PANEL ── -->
+        <div id="settings-panel" class="tab-panel" style="display:none">
+          <section class="settings-section">
+            <label>[ SELECT AI PROVIDER ]</label>
+
+            <div class="provider-cards" id="providerCards">
+
+              <div class="provider-card" data-provider="anthropic">
+                <div class="provider-card-header">
+                  <span class="provider-logo">🟣</span>
+                  <div>
+                    <div class="provider-card-name">Anthropic Claude</div>
+                    <div class="provider-card-model">claude-opus-4-6</div>
+                  </div>
+                  <span class="provider-selected-badge" style="display:none">✓</span>
+                </div>
+                <div class="provider-key-row" style="display:none">
+                  <input type="password" class="ai-input provider-key-input"
+                    placeholder="sk-ant-api03-..." data-provider="anthropic" />
+                  <a class="provider-get-key" href="https://console.anthropic.com/" target="_blank">Get Key ↗</a>
+                </div>
+              </div>
+
+              <div class="provider-card" data-provider="openai">
+                <div class="provider-card-header">
+                  <span class="provider-logo">🟢</span>
+                  <div>
+                    <div class="provider-card-name">OpenAI GPT-4o</div>
+                    <div class="provider-card-model">gpt-4o</div>
+                  </div>
+                  <span class="provider-selected-badge" style="display:none">✓</span>
+                </div>
+                <div class="provider-key-row" style="display:none">
+                  <input type="password" class="ai-input provider-key-input"
+                    placeholder="sk-proj-..." data-provider="openai" />
+                  <a class="provider-get-key" href="https://platform.openai.com/api-keys" target="_blank">Get Key ↗</a>
+                </div>
+              </div>
+
+              <div class="provider-card" data-provider="gemini">
+                <div class="provider-card-header">
+                  <span class="provider-logo">🔵</span>
+                  <div>
+                    <div class="provider-card-name">Google Gemini</div>
+                    <div class="provider-card-model">gemini-1.5-flash (FREE)</div>
+                  </div>
+                  <span class="provider-selected-badge" style="display:none">✓</span>
+                </div>
+                <div class="provider-key-row" style="display:none">
+                  <input type="password" class="ai-input provider-key-input"
+                    placeholder="AIzaSy..." data-provider="gemini" />
+                  <a class="provider-get-key" href="https://aistudio.google.com/app/apikey" target="_blank">Get Key ↗</a>
+                </div>
+              </div>
+
+              <div class="provider-card" data-provider="groq">
+                <div class="provider-card-header">
+                  <span class="provider-logo">⚡</span>
+                  <div class="provider-card-info">
+                    <div class="provider-card-name">Groq (FREE)</div>
+                    <div class="provider-card-model">llama-3.3-70b-versatile</div>
+                  </div>
+                  <span class="provider-selected-badge" style="display:none">✓</span>
+                </div>
+                <div class="provider-key-row" style="display:none">
+                  <input type="password" class="ai-input provider-key-input"
+                    placeholder="gsk_..." data-provider="groq" />
+                  <a class="provider-get-key" href="https://console.groq.com/keys" target="_blank">Get Key ↗</a>
+                </div>
+              </div>
+
+              <div class="provider-card" data-provider="mistral">
+                <div class="provider-card-header">
+                  <span class="provider-logo">🌊</span>
+                  <div class="provider-card-info">
+                    <div class="provider-card-name">Mistral AI (FREE)</div>
+                    <div class="provider-card-model">mistral-small-latest</div>
+                  </div>
+                  <span class="provider-selected-badge" style="display:none">✓</span>
+                </div>
+                <div class="provider-key-row" style="display:none">
+                  <input type="password" class="ai-input provider-key-input"
+                    placeholder="..." data-provider="mistral" />
+                  <a class="provider-get-key" href="https://console.mistral.ai/api-keys" target="_blank">Get Key ↗</a>
+                </div>
+              </div>
+
+            </div>
+
+            <button id="btnSaveApiKey" class="btn-retro btn-primary" style="margin-top:10px">💾 SAVE</button>
+            <p id="apiKeyStatus" style="font-size:10px;margin-top:6px;font-weight:700"></p>
+            <div class="divider"></div>
+            <p class="ai-hint" style="font-size:9px;color:#888;">⚠ Keys stored locally on your device only. Never shared with anyone.</p>
+          </section>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+      </div>
+
+      <footer class="footer">
+        POWERED BY <span style="text-decoration:underline">RAHUL MEHTA</span>
+      </footer>
+    </div>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
