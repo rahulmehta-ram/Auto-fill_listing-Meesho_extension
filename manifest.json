@@ -2,13 +2,15 @@
   "manifest_version": 3,
   "name": "RM Meesho Autofill",
   "version": "1.3",
-  "description": "Save time listing products on Meesho. Autofill forms + AI-powered title & description generator (Claude, GPT, Gemini).",
-  "permissions": ["storage", "activeTab", "scripting"],
+  "description": "Save time listing products on Meesho. Autofill listing forms + AI-powered product title & description generator (Claude, GPT, Gemini, Groq, Mistral).",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
   "host_permissions": [
     "*://supplier.meesho.com/*",
     "https://api.anthropic.com/*",
     "https://api.openai.com/*",
-    "https://generativelanguage.googleapis.com/*"
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*",
+    "https://api.mistral.ai/*"
   ],
   "background": {
     "service_worker": "background.js"

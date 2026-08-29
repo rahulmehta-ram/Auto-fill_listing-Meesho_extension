@@ -450,7 +450,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (existingCount > 0) mode = confirm(`You have ${existingCount} existing profiles.\n\nOK = MERGE\nCancel = REPLACE`) ? "merge" : "replace";
         if (mode === "merge") {
           for (const [id, profile] of Object.entries(imported)) {
-            profiles[y[id] ? "profile_"+Date.now()+"_"+Math.random().toString(36).substr(2,5) : id] = profile;
+            profiles[profiles[id] ? "profile_"+Date.now()+"_"+Math.random().toString(36).substr(2,5) : id] = profile;
           }
         } else { profiles = imported; }
         await saveProfiles(); await loadProfiles(); showStatus(`IMPORTED ${importCount} PROFILES!`);
